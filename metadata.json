@@ -1,0 +1,6 @@
+{
+  "name": "FlatLedger",
+  "description": "Shared expense and debt-tracking application for three flatmates (Parth, Himanshu, Rudra) with a premium dark fintech interface.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

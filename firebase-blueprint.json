@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "Flat": {
+      "title": "Flat",
+      "description": "A shared household of flatmates tracking communal expenses.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "currency": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "An expense item paid by one flatmate and split among the household.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "description": { "type": "string" },
+        "amount": { "type": "number" },
+        "amountPaise": { "type": "integer" },
+        "category": { "type": "string" },
+        "paidBy": { "type": "object" },
+        "createdBy": { "type": "object" },
+        "date": { "type": "string" },
+        "splitMode": { "type": "string" },
+        "splits": { "type": "array" },
+        "notes": { "type": "string" },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "description", "amount", "amountPaise", "category", "paidBy", "date", "splitMode", "splits", "createdAt"]
+    },
+    "Settlement": {
+      "title": "Settlement",
+      "description": "A direct debt repayment transaction between two flatmates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fromUserId": { "type": "string" },
+        "fromUserName": { "type": "string" },
+        "toUserId": { "type": "string" },
+        "toUserName": { "type": "string" },
+        "amount": { "type": "number" },
+        "amountPaise": { "type": "integer" },
+        "date": { "type": "string" },
+        "notes": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "fromUserId", "fromUserName", "toUserId", "toUserName", "amount", "amountPaise", "status", "createdAt"]
+    },
+    "RecurringExpense": {
+      "title": "RecurringExpense",
+      "description": "A scheduled monthly recurring expense template for rent, utilities, etc.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "description": { "type": "string" },
+        "amount": { "type": "number" },
+        "amountPaise": { "type": "integer" },
+        "category": { "type": "string" },
+        "paidBy": { "type": "object" },
+        "frequency": { "type": "string" },
+        "dueDay": { "type": "integer" },
+        "nextDueDate": { "type": "string" },
+        "splitMode": { "type": "string" },
+        "splits": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "generatedMonths": { "type": "array" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "description", "amount", "amountPaise", "category", "paidBy", "frequency", "dueDay", "splitMode", "splits", "isActive", "createdAt"]
+    },
+    "ActivityEvent": {
+      "title": "ActivityEvent",
+      "description": "An audit log entry recording financial and administrative changes in the household.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "action": { "type": "string" },
+        "entityId": { "type": "string" },
+        "entityType": { "type": "string" },
+        "description": { "type": "string" },
+        "metadata": { "type": "object" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "actorId", "actorName", "action", "entityId", "entityType", "description", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/flats/{flatId}": {
+      "schema": { "$ref": "#/entities/Flat" },
+      "description": "Household root document storing communal settings and members."
+    },
+    "/flats/{flatId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Itemized communal expenses within a flat."
+    },
+    "/flats/{flatId}/settlements/{settlementId}": {
+      "schema": { "$ref": "#/entities/Settlement" },
+      "description": "Direct debt settlement transactions between members of the flat."
+    },
+    "/flats/{flatId}/recurring/{recurringId}": {
+      "schema": { "$ref": "#/entities/RecurringExpense" },
+      "description": "Monthly recurring bill templates."
+    },
+    "/flats/{flatId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityEvent" },
+      "description": "Audit trail log events for all actions taken in the flat."
+    }
+  }
+}
